@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Reverser</title>
+</head>
+<body>
+    <form method="post" action="/reverse">
+        <input type="text" name="text">
+        <button type="submit">Reverse</button>
+    </form>
+
+    {% if result %}
+        <p>Result: {{ result }}</p>
+    {% endif %}
+</body>
+</html>

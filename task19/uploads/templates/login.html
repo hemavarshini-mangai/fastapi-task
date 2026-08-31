@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>FastAPI Forms and Uploads</title>
+
+</head>
+
+<body>
+
+    <h1>FastAPI Forms and File Uploads</h1>
+
+
+    <!-- -------------------------------- -->
+    <!-- FORM DATA -->
+    <!-- -------------------------------- -->
+
+    <h2>Student Form</h2>
+
+    <form
+        method="post"
+        action="/submit-form"
+    >
+
+        <label>Name:</label>
+
+        <input
+            type="text"
+            name="name"
+            required
+        >
+
+        <br><br>
+
+
+        <label>Email:</label>
+
+        <input
+            type="email"
+            name="email"
+            required
+        >
+
+        <br><br>
+
+
+        <label>Department:</label>
+
+        <select name="department">
+
+            <option value="CSE">
+                CSE
+            </option>
+
+            <option value="ECE">
+                ECE
+            </option>
+
+            <option value="IT">
+                IT
+            </option>
+
+        </select>
+
+        <br><br>
+
+
+        <button type="submit">
+            Submit Form
+        </button>
+
+    </form>
+
+
+    <hr>
+
+
+    <!-- -------------------------------- -->
+    <!-- SINGLE FILE UPLOAD -->
+    <!-- -------------------------------- -->
+
+    <h2>Upload a File</h2>
+
+    <form
+        method="post"
+        action="/upload"
+        enctype="multipart/form-data"
+    >
+
+        <input
+            type="file"
+            name="file"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">
+            Upload
+        </button>
+
+    </form>
+
+
+    <hr>
+
+
+    <!-- -------------------------------- -->
+    <!-- FORM + FILE -->
+    <!-- -------------------------------- -->
+
+    <h2>Student Details + File</h2>
+
+    <form
+        method="post"
+        action="/submit-with-file"
+        enctype="multipart/form-data"
+    >
+
+        <label>Name:</label>
+
+        <input
+            type="text"
+            name="name"
+            required
+        >
+
+        <br><br>
+
+
+        <label>Email:</label>
+
+        <input
+            type="email"
+            name="email"
+            required
+        >
+
+        <br><br>
+
+
+        <label>Upload Resume:</label>
+
+        <input
+            type="file"
+            name="file"
+            required
+        >
+
+        <br><br>
+
+
+        <button type="submit">
+            Submit
+        </button>
+
+    </form>
+
+
+    <hr>
+
+
+    <!-- -------------------------------- -->
+    <!-- MULTIPLE FILE UPLOAD -->
+    <!-- -------------------------------- -->
+
+    <h2>Upload Multiple Files</h2>
+
+    <form
+        method="post"
+        action="/upload-multiple"
+        enctype="multipart/form-data"
+    >
+
+        <input
+            type="file"
+            name="files"
+            multiple
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">
+            Upload Files
+        </button>
+
+    </form>
+
+</body>
+
+</html>
