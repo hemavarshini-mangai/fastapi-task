@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Home</title>
+
+</head>
+
+<body>
+
+    {% if username %}
+
+        <h1>Welcome {{ username }}!</h1>
+
+        <p>You are logged in.</p>
+
+        <a href="/profile">
+            Profile
+        </a>
+
+        <br><br>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    {% else %}
+
+        <h1>Welcome!</h1>
+
+        <p>You are not logged in.</p>
+
+        <a href="/login">
+            Login
+        </a>
+
+    {% endif %}
+
+    <hr>
+
+    <h2>Cookie Examples</h2>
+
+    <a href="/create-cookie">
+        Create Cookie
+    </a>
+
+    <br><br>
+
+    <a href="/read-cookie">
+        Read Cookie
+    </a>
+
+    <br><br>
+
+    <a href="/delete-cookie">
+        Delete Cookie
+    </a>
+
+</body>
+
+</html>

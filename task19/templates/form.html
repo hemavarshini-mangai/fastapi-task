@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FastAPI Forms and File Uploads</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: #444;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 4px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 16px;
+            background-color: #0d6efd;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0b5ed7;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>FastAPI Forms and File Uploads</h1>
+
+    <!-- ============================== -->
+    <!-- FORM DATA ONLY -->
+    <!-- ============================== -->
+    <div class="card">
+        <h2>1. Submit Form Data</h2>
+        <form action="/submit-form" method="post">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="department">Department</label>
+            <input type="text" id="department" name="department" required>
+
+            <button type="submit">Submit Form</button>
+        </form>
+    </div>
+
+    <!-- ============================== -->
+    <!-- SINGLE FILE UPLOAD -->
+    <!-- ============================== -->
+    <div class="card">
+        <h2>2. Upload a Single File</h2>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <label for="file">Choose file</label>
+            <input type="file" id="file" name="file" required>
+
+            <button type="submit">Upload File</button>
+        </form>
+    </div>
+
+    <!-- ============================== -->
+    <!-- FORM + FILE UPLOAD -->
+    <!-- ============================== -->
+    <div class="card">
+        <h2>3. Submit Form with File</h2>
+        <form action="/submit-with-file" method="post" enctype="multipart/form-data">
+            <label for="name2">Name</label>
+            <input type="text" id="name2" name="name" required>
+
+            <label for="email2">Email</label>
+            <input type="email" id="email2" name="email" required>
+
+            <label for="file2">Choose file</label>
+            <input type="file" id="file2" name="file" required>
+
+            <button type="submit">Submit Form + File</button>
+        </form>
+    </div>
+
+    <!-- ============================== -->
+    <!-- MULTIPLE FILE UPLOAD -->
+    <!-- ============================== -->
+    <div class="card">
+        <h2>4. Upload Multiple Files</h2>
+        <form action="/upload-multiple" method="post" enctype="multipart/form-data">
+            <label for="files">Choose files</label>
+            <input type="file" id="files" name="files" multiple required>
+
+            <button type="submit">Upload Files</button>
+        </form>
+    </div>
+
+</body>
+</html>
